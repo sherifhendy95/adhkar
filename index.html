@@ -8,6 +8,9 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffd08f,#2b1507);--ink:light-dark(#3a1a06,#ffe6c4);--soft:light-dark(#6e3d17,#d9ab7c);--line:light-dark(#eab067,#5c3418);--hit:light-dark(#b3321a,#ff9f73);--on:light-dark(#fff,#2b1507)}
 :root[data-set=e]{--bg:light-dark(#2c3645,#161b23);--ink:light-dark(#ebe7dd,#d9d5cb);--soft:light-dark(#b1bac8,#98a1af);--line:light-dark(#4a5668,#323b48);--hit:light-dark(#a3c6bb,#8fb3a8);--on:#1b2530}
 :root[data-set=p]{--bg:light-dark(#d3e5de,#12201d);--ink:light-dark(#14312a,#d8e6df);--soft:light-dark(#3f6156,#93ada3);--line:light-dark(#a9c6bb,#2c433d);--hit:light-dark(#1d6a59,#86bfae);--on:light-dark(#fff,#10231e)}
+:root[data-set=s]{--bg:light-dark(#2b2645,#17142a);--ink:light-dark(#ebe6f6,#dcd6ea);--soft:light-dark(#b9b0d6,#9d95bb);--line:light-dark(#494168,#363052);--hit:light-dark(#bba9ee,#a797d8);--on:#221c3d}
+:root[data-set=t]{--bg:light-dark(#f4d8cc,#26130e);--ink:light-dark(#43180d,#f7ddd2);--soft:light-dark(#7a4030,#cf9c8b);--line:light-dark(#e0b1a0,#54291d);--hit:light-dark(#a8452f,#f0967c);--on:light-dark(#fff,#26130e)}
+:root[data-set=menu]{--bg:light-dark(#e6ebf1,#14181e);--ink:light-dark(#1b2632,#e3e8ee);--soft:light-dark(#4f5d6c,#9aa7b5);--line:light-dark(#c3cdd8,#313b47);--hit:light-dark(#1d6a59,#86bfae);--on:light-dark(#fff,#10231e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -33,27 +36,35 @@ svg{display:block}
 header{padding:12px max(16px,4vw) 0;display:grid;gap:10px;width:100%;max-width:900px;margin:auto;flex:none}
 .top{display:flex;align-items:center;gap:8px}
 .two{display:flex;align-items:center;gap:8px}.two .ic{width:40px;height:40px;min-height:40px}
-/* Each set has its own color and sign, the same on every ground. The open one has a ring */
-[data-k]{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 6px;border-radius:99px;font-weight:500;white-space:nowrap;outline:2.5px solid transparent;outline-offset:2px}
-[data-k] svg{width:21px;height:21px;flex:none}#setP svg{width:26px;height:22px}[data-k][aria-pressed=true]{font-weight:700;outline-color:var(--ink)}
-#setM{background:#f7a02e;color:#371b00}#setE{background:#4a62a6;color:#fff}#setP{background:#1d6a59;color:#fff;flex:none;padding:0 12px}
-@media(max-width:379px){[data-k]{font-size:15px;gap:4px}[data-k] svg{width:18px;height:18px}#setP svg{width:22px;height:19px}#setP{padding:0 9px}}
+/* The first screen: each set has its own color and sign. The one whose hour it is has a ring */
+#menu{display:none;flex:1;min-height:0;overflow-y:auto;flex-direction:column;gap:clamp(10px,2vh,16px);width:100%;max-width:620px;margin:0 auto;padding:14px max(16px,4vw) max(18px,env(safe-area-inset-bottom))}
+:root[data-set=menu] #menu{display:flex}:root[data-set=menu] :is(header,main,footer){display:none}
+#menu h1{margin:0;text-align:center;font-size:clamp(24px,4.4vh,32px);line-height:1.4;font-weight:700}
+[data-k]{flex:1 0 74px;max-height:138px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:0 14px;padding:8px 20px;border-radius:24px;text-align:start;outline:3px solid transparent;outline-offset:2px}
+[data-k]>svg{width:44px;height:44px;justify-self:center}[data-k] b{display:block;font-size:clamp(20px,3.200vh,25px);line-height:1.35}[data-k] small{font-size:15px;font-weight:500}
+[data-k] em{display:none;font-style:normal;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;background:#fff;color:#1b2632}
+[data-k].due{outline-color:var(--ink)}[data-k].due em{display:block}
+#setM{background:#f7a02e;color:#371b00}#setE{background:#4a62a6;color:#fff}#setP{background:#1d6a59;color:#fff}#setS{background:#54428c;color:#fff}#setT{background:#a8452f;color:#fff}
+#home{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:99px;padding:0 16px 0 18px;font-weight:700}
+#title{margin:0;margin-inline-start:auto;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}#title svg{width:36px;height:36px;padding:6px;border-radius:11px}
+.pre{display:block;font-size:.8em;color:var(--soft)}
 #which{display:none;justify-content:center;gap:8px;font-size:15px}:root[data-set=p] #which{display:flex}#which button{min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line)}#which [aria-pressed=true]{border-color:var(--hit);background:var(--hit);color:var(--on);font-weight:700}
-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.sets{display:flex;gap:8px;flex:1}
-.sets button{flex:1}
 
 .ic{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line);flex:none;font-weight:700}
 #bar{display:flex;gap:3px;flex:1;margin-inline-end:8px}
 #bar i{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 #bar b{display:block;height:100%;background:var(--ink)}
 </style>
+<nav id="menu" aria-labelledby="menuT">
+<h1 id="menuT">الأذكار</h1>
+<button id="setM" data-k="m"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4" fill="#fff3c4"/><path d="M20.2 12.0L22.8 12.0M17.8 17.8L19.6 19.6M12.0 20.2L12.0 22.8M6.2 17.8L4.4 19.6M3.8 12.0L1.2 12.0M6.2 6.2L4.4 4.4M12.0 3.8L12.0 1.2M17.8 6.2L19.6 4.4" stroke="#fff3c4" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>أذكار الصباح</b><small></small></span><em>وقتها الآن</em></button>
+<button id="setE" data-k="e"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.6A9 9 0 1 1 9.8 3.4a7.4 7.4 0 0 0 10.7 11.2Z" fill="#ffe08a"/></svg><span><b>أذكار المساء</b><small></small></span><em>وقتها الآن</em></button>
+<button id="setP" data-k="p"><svg aria-hidden="true" viewBox="0 0 28 24" fill="#ffe3b0"><path d="M13.300 0h1.400v5h-1.400Z"/><path d="M7.800 13.500C5.600 8.500 11 7 14 3.600 17 7 22.400 8.500 20.200 13.500Z"/><path fill-rule="evenodd" d="M6.800 14.700h14.400V23H6.800ZM11.600 23h4.800v-3.200a2.400 2.400 0 0 0-4.800 0Z"/><path d="M2.700 3.500 4.500 7.500V23H.9V7.500ZM25.300 3.500 27.100 7.500V23h-3.600V7.500Z"/></svg><span><b>أذكار الصلاة</b><small></small></span><em>وقتها الآن</em></button>
+<button id="setS" data-k="s"><svg aria-hidden="true" viewBox="0 0 26 24" fill="#e6dcff"><path d="M1.200 6h2.400v8.600h20.600V21h-2.400v-2.800H3.600V21H1.200Z"/><circle cx="7.600" cy="10.600" r="2.500"/><path d="M11.400 8.200h8.600a4.200 4.200 0 0 1 4.200 4.200v1H11.400Z"/><path d="M17.500 1h4.300l-2.700 3.600h2.700" fill="none" stroke="#e6dcff" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b>أذكار النوم</b><small></small></span><em>وقتها الآن</em></button>
+<button id="setT" data-k="t"><svg aria-hidden="true" viewBox="0 0 24 24" fill="#ffe6da"><path d="M21.500 15.500v-2l-8-5V3.300a1.500 1.500 0 0 0-3 0v5.200l-8 5v2l8-2.500v5l-2 1.500V21l3.500-1 3.500 1v-1.500l-2-1.500v-5z" transform="rotate(45 12 12)"/></svg><span><b>أذكار السفر</b><small></small></span><em>وقتها الآن</em></button>
+</nav>
 <header>
-<h1>أذكار الصباح والمساء</h1>
-<div class="top">
-<div class="sets" role="group" aria-label="المجموعة"><button id="setM" data-k="m"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4" fill="#fff3c4"/><path d="M20.2 12.0L22.8 12.0M17.8 17.8L19.6 19.6M12.0 20.2L12.0 22.8M6.2 17.8L4.4 19.6M3.8 12.0L1.2 12.0M6.2 6.2L4.4 4.4M12.0 3.8L12.0 1.2M17.8 6.2L19.6 4.4" stroke="#fff3c4" stroke-width="2.4" stroke-linecap="round"/></svg>الصباح</button><button id="setE" data-k="e"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.6A9 9 0 1 1 9.8 3.4a7.4 7.4 0 0 0 10.7 11.2Z" fill="#ffe08a"/></svg>المساء</button></div>
-<button id="setP" data-k="p"><svg aria-hidden="true" viewBox="0 0 28 24" fill="#ffe3b0"><path d="M13.300 0h1.400v5h-1.400Z"/><path d="M7.800 13.500C5.600 8.500 11 7 14 3.600 17 7 22.400 8.500 20.200 13.500Z"/><path fill-rule="evenodd" d="M6.800 14.700h14.400V23H6.800ZM11.600 23h4.800v-3.200a2.400 2.400 0 0 0-4.800 0Z"/><path d="M2.700 3.500 4.500 7.500V23H.9V7.500ZM25.300 3.500 27.100 7.500V23h-3.600V7.500Z"/></svg>أذكار الصلاة</button>
-</div>
+<div class="top"><button id="home"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.500 12.500 9 7 14.500"/></svg>القائمة</button><h2 id="title"></h2></div>
 <div class="two"><div id="bar" aria-hidden="true"></div>
 <button class="ic" id="smaller" aria-label="تصغير الخط"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5L19 19M6.8 9.5h5.4"/></svg></button>
 <button class="ic" id="bigger" aria-label="تكبير الخط"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5L19 19M6.8 9.5h5.4M9.5 6.8v5.4"/></svg></button>
@@ -141,7 +152,7 @@ const ADHKAR = [
 const NAMES = ["آية الكرسي", "سورة الإخلاص", "سورة الفلق", "سورة الناس", "", "", "سيد الاستغفار"];
 const SETS = { m: [], e: [] };
 ADHKAR.forEach(([times, m, e], i) => { const name = NAMES[i] || ""; if (m) SETS.m.push({ times, text: m, name }); if (e !== null) SETS.e.push({ times, text: e ?? m, name }); });
-const TITLE = { m: "أذكار الصباح", e: "أذكار المساء", p: "أذكار الصلاة" };
+const TITLE = { m: "أذكار الصباح", e: "أذكار المساء", p: "أذكار الصلاة", s: "أذكار النوم", t: "أذكار السفر" };
 // After a prayer: [times after noon, Asr and Isha; times after Fajr and Maghrib; the words; a name]. 0: not said then
 const ONE = "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ";
 const PRAYER = [
@@ -156,6 +167,39 @@ const PRAYER = [
 ];
 const AFTER = Object.fromEntries(["A", "B"].map((v, j) => [v, PRAYER.filter(x => x[j]).map(x => ({ times: x[j], text: x[2], name: x[3] || "" }))]));
 Object.defineProperty(SETS, "p", { get: () => AFTER[S.pv] });
+// Before sleep: the order of the book, with the last one said last
+const named = x => ({ times: x[0], text: x[1], name: x[2] || "" });
+SETS.s = [
+  [3, ADHKAR[1][1], NAMES[1]], [3, ADHKAR[2][1], NAMES[2]], [3, ADHKAR[3][1], NAMES[3]], [1, ADHKAR[0][1], NAMES[0]],
+  [1, "آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ، كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ، لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ، وَقَالُوا سَمِعْنَا وَأَطَعْنَا، غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ", "خواتيم سورة البقرة، الآية 285"],
+  [1, "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا، لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ، رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا، رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا، رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ، وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا، أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ", "خواتيم سورة البقرة، الآية 286"],
+  [1, "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ"],
+  [1, "اللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْيَاهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ"],
+  [3, "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ"],
+  [1, "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا"],
+  [33, "سُبْحَانَ اللَّهِ"], [33, "الْحَمْدُ لِلَّهِ"], [34, "اللَّهُ أَكْبَرُ"],
+  [1, "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنْجِيلِ وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ، اللَّهُمَّ أَنْتَ الْأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الْآخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ، اقْضِ عَنَّا الدَّيْنَ وَأَغْنِنَا مِنَ الْفَقْرِ"],
+  [1, "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا، وَآوَانَا، فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِيَ"],
+  [1, ADHKAR[12][1]],
+  [1, "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ", "اجعله آخر ما تقول"],
+].map(named);
+// A journey, from the farewell to the way back. The name says when
+const RIDE = "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ";
+SETS.t = [
+  [1, "أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لَا تَضِيعُ وَدَائِعُهُ", "يقولها المسافر للمقيم"],
+  [1, "أَسْتَوْدِعُ اللَّهَ دِينَكَ وَأَمَانَتَكَ، وَخَوَاتِيمَ عَمَلِكَ", "يقولها المقيم للمسافر"],
+  [1, "زَوَّدَكَ اللَّهُ التَّقْوَى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الْخَيْرَ حَيْثُ مَا كُنْتَ", "يقولها المقيم للمسافر"],
+  [1, "بِسْمِ اللَّهِ، الْحَمْدُ لِلَّهِ، " + RIDE + "، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", "دعاء الركوب"],
+  [1, "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، " + RIDE + "، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ", "دعاء السفر"],
+  [1, "اللَّهُ أَكْبَرُ", "كلما صعدت في الطريق"],
+  [1, "سُبْحَانَ اللَّهِ", "كلما نزلت في الطريق"],
+  [1, "سَمِعَ سَامِعٌ بِحَمْدِ اللَّهِ وَحُسْنِ بَلَائِهِ عَلَيْنَا، رَبَّنَا صَاحِبْنَا، وَأَفْضِلْ عَلَيْنَا، عَائِذًا بِاللَّهِ مِنَ النَّارِ", "وقت السحر في السفر"],
+  [1, "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", "إذا نزلت في مكان"],
+  [1, "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَمَا أَظْلَلْنَ، وَرَبَّ الْأَرَضِينَ السَّبْعِ وَمَا أَقْلَلْنَ، وَرَبَّ الشَّيَاطِينِ وَمَا أَضْلَلْنَ، وَرَبَّ الرِّيَاحِ وَمَا ذَرَيْنَ، أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ وَخَيْرَ أَهْلِهَا، وَخَيْرَ مَا فِيهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ أَهْلِهَا، وَشَرِّ مَا فِيهَا", "دخول القرية أو البلدة"],
+  [1, "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، " + ONE + " وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ", "الرجوع من السفر"],
+].map(named);
+// Said before a recitation: before a verse, and before a whole sura
+const before = name => name === NAMES[0] || name.endsWith("285") ? "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ" : NAMES.slice(1, 4).includes(name) ? "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ" : "";
 const $ = id => document.getElementById(id), root = document.documentElement;
 const times = n => n === 1 ? "مرة واحدة" : n <= 10 ? n + " مرات" : n + " مرة";
 
@@ -164,36 +208,41 @@ const due = ms => { const t = new Date(ms), day = Date.UTC(t.getFullYear(), t.ge
 
 // What is kept in this browser: the place in each set, for its own day
 const KEY = "adhkar-v1";
-let S = { runs: {}, scale: 1, pick: null, pt: 0, pv: "A", seen: 0 };
-try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && typeof x === "object") S = { runs: x.runs || {}, scale: +x.scale || 1, pick: x.pick || null, order: x.order, pt: +x.pt || 0, seen: +x.seen || 0, pv: x.pv === "B" ? "B" : "A" }; } catch {}
+let S = { runs: {}, scale: 1, open: null, pt: 0, pv: "A", seen: 0 };
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && typeof x === "object") S = { runs: x.runs || {}, scale: +x.scale || 1, open: x.open || null, order: x.order, pt: +x.pt || 0, seen: +x.seen || 0, pv: x.pv === "B" ? "B" : "A" }; } catch {}
 // The last 7 changed their order: a place saved among them goes back to the first of them (a finished set stays finished)
 if (S.order !== 2) { for (const [x, r] of Object.entries(S.runs)) if (r[0] >= 18 && r[0] < SETS[x.slice(-1)].length) S.runs[x] = [18, 0]; S.order = 2; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
-// The set after a prayer has no hour of its own: left alone for 40 minutes, it is a new prayer, and starts again
-const old = () => Date.now() - S.pt > 2400000, guess = () => { const t = new Date(), h = t.getHours() + t.getMinutes() / 60; return h >= 4 && h < 11 || h >= 17 && h < 19.25 ? "B" : "A"; };
-// A set that the person opened by hand lasts for a reload or 2 minutes away. A new start always opens the set of the hour
-const away = () => Date.now() - S.seen >= 120000, reloaded = performance.getEntriesByType("navigation")[0]?.type === "reload";
-let now = due(Date.now()), k = S.pick && reloaded && !away() && S.pick.at === now.d + now.kind && (S.pick.kind !== "p" || !old()) ? S.pick.kind : now.kind, past = [], hold = 0, last = 0;
-const key = () => k === "p" ? "p" + S.pv : now.d + k, run = () => { const r = S.runs[key()] || [0, 0]; return { i: Math.min(r[0], SETS[k].length), n: r[1] }; };
-const put = (i, n) => { S.runs = Object.fromEntries(Object.entries(S.runs).filter(([x]) => x !== key()).slice(-5)); S.runs[key()] = [i, n]; S.seen = Date.now(); if (k === "p") S.pt = Date.now(); save(); };
+// The place in a set is kept for half an hour without use, then it starts again. A finished set of the day stays finished
+const REST = 1800000, old = () => Date.now() - S.pt >= REST, guess = () => { const t = new Date(), h = t.getHours() + t.getMinutes() / 60; return h >= 4 && h < 11 || h >= 17 && h < 19.25 ? "B" : "A"; };
+// A new start opens the menu. A reload, or a page that the phone dropped for a moment, goes back to the set that was open
+const away = ms => Date.now() - S.seen >= ms, reloaded = performance.getEntriesByType("navigation")[0]?.type === "reload";
+let now = due(Date.now()), k = SETS[S.open] ? S.open : now.kind, menu = !(SETS[S.open] && reloaded && !away(120000) && !(k === "p" && old())), past = [], hold = 0, last = Date.now();
+const key = (x = k) => x === "p" ? "p" + S.pv : now.d + x, run = (x = k) => { const r = S.runs[key(x)] || [0, 0], all = SETS[x].length;
+  return Date.now() - (r[2] || 0) >= REST && !(r[0] >= all && "mes".includes(x)) ? { i: 0, n: 0 } : { i: Math.min(r[0], all), n: r[1] }; };
+const put = (i, n) => { last = Date.now(); S.runs = Object.fromEntries(Object.entries(S.runs).filter(([x]) => x !== key()).slice(-9)); S.runs[key()] = [i, n, Date.now()]; S.seen = Date.now(); if (k === "p") S.pt = Date.now(); save(); };
 
 // Each dhikr opens whole on the screen, as large as fits. The zoom keys change the one that shows, the next opens whole again
 let zoomed = 1;
-const fit = () => { const box = $("tap"), t = $("text"), set = x => { t.style.fontSize = x + "px"; t.style.lineHeight = x < 26 ? 1.7 : 1.95; };
+const fit = () => { if (menu) return; const box = $("tap"), t = $("text"), set = x => { t.style.fontSize = x + "px"; t.style.lineHeight = x < 26 ? 1.7 : 1.95; };
   let low = 12, high = innerWidth < 600 ? 44 : 60;
   while (low < high) { const mid = Math.ceil((low + high) / 2); set(mid); if (box.scrollHeight <= box.clientHeight + 1 && t.scrollWidth <= t.clientWidth + 1) low = mid; else high = mid - 1; }
   set(Math.round(low * zoomed)); };
 
+const drawMenu = () => { root.dataset.set = "menu";
+  for (const b of document.querySelectorAll("[data-k]")) { const x = b.dataset.k, on = x === now.kind; if (x === "p") renew(); const { i, n } = run(x), all = SETS[x].length;
+    b.classList.toggle("due", on); b.querySelector("small").textContent = i >= all ? "تمت ✓" : i || n ? `وصلت ${i + 1} من ${all}` : all + " ذكرًا"; } };
 const draw = fresh => {
+  if (menu) return drawMenu();
   const list = SETS[k], { i, n } = run(), done = i >= list.length, item = list[i], c = done ? 33 : item.times;
   root.dataset.set = k;
   for (const b of document.querySelectorAll("#which button")) b.setAttribute("aria-pressed", b.dataset.v === S.pv);
-  for (const b of document.querySelectorAll("[data-k]")) b.setAttribute("aria-pressed", b.dataset.k === k);
+  if (fresh) { const from = document.querySelector(`[data-k=${k}]`), mark = from.firstElementChild.cloneNode(true); mark.style.background = getComputedStyle(from).backgroundColor; $("title").replaceChildren(mark, TITLE[k]); }
   $("bar").innerHTML = list.map((x, j) => `<i><b style="width:${j < i ? 100 : j === i ? n / x.times * 100 : 0}%"></b></i>`).join("");
-  const other = k === "m" ? "e" : "m";
   $("name").textContent = done ? "" : [item.name, times(item.times)].filter(Boolean).join(" · ");
-  if (fresh) { $("text").textContent = done ? "تمت " + TITLE[k] : item.text.replace(/لَا إِلَهَ إِلَّا /g, "لَا\u00A0إِلَهَ\u00A0إِلَّا\u00A0"); $("tap").scrollTop = 0; zoomed = 1; fit(); const p = $("page"); p.classList.remove("in"); void p.offsetWidth; if (root.classList.contains("live")) p.classList.add("in"); }
+  if (fresh) { const first = done ? "" : before(item.name), p0 = document.createElement("span"); p0.className = "pre"; p0.textContent = first + " ";
+    $("text").replaceChildren(...first ? [p0] : [], done ? "تمت " + TITLE[k] : item.text.replace(/لَا إِلَهَ إِلَّا /g, "لَا\u00A0إِلَهَ\u00A0إِلَّا\u00A0")); $("tap").scrollTop = 0; zoomed = 1; fit(); const p = $("page"); p.classList.remove("in"); void p.offsetWidth; if (root.classList.contains("live")) p.classList.add("in"); }
   if (done) $("name").textContent = "تقبّل الله منك";
   const r = c > 40 ? 2.6 : c > 12 ? 5 : 8;
   $("ring").innerHTML = Array.from({ length: c }, (_, j) => { const a = (-90 - j * 360 / c) * Math.PI / 180, on = done || j < n; return `<circle class="${on ? "on" : j === n ? "now" : ""}" cx="${(100 + 88 * Math.cos(a)).toFixed(1)}" cy="${(100 + 88 * Math.sin(a)).toFixed(1)}" r="${r}"/>`; }).join("");
@@ -214,7 +263,12 @@ const step = by => {
 const again = () => { past = []; put(0, 0); draw(true); };
 const isDone = () => run().i >= SETS[k].length;
 const renew = () => { if (!old()) return; delete S.runs.pA; delete S.runs.pB; S.pv = guess(); S.pt = Date.now(); };
-const go = kind => { if (kind === "p") renew(); k = kind; past = []; S.pick = { at: now.d + now.kind, kind }; S.seen = Date.now(); save(); draw(true); };
+const go = kind => { now = due(Date.now()); if (kind === "p") renew(); k = kind; menu = false; past = []; S.open = kind; { const { i, n } = run(); if (i || n) put(i, n); } S.seen = last = Date.now(); save(); draw(true); $("live").textContent = $("text").textContent;
+  try { if (!history.state?.set) history.pushState({ set: 1 }, ""); } catch {} };
+const home = () => { menu = true; document.activeElement?.blur(); now = due(Date.now()); S.open = null; past = []; save(); if ($("dlg").open) $("dlg").close(); draw(true); };
+// The phone's Back key closes the list first, then goes to the menu
+addEventListener("popstate", () => { if (menu) return; if ($("dlg").open) { $("dlg").close(); try { history.pushState({ set: 1 }, ""); } catch {} return; } home(); });
+$("home").onclick = () => { home(); try { if (history.state?.set) history.back(); } catch {} };
 
 $("tap").onclick = () => { if (!isDone()) step(1); };
 $("count").onclick = () => { if (Date.now() < hold) return; isDone() ? again() : step(1); };
@@ -223,7 +277,7 @@ $("undo").onclick = () => { if (Date.now() < hold) return; const { i, n } = run(
 $("skip").onclick = () => { if (Date.now() < hold) return; const { i, n } = run(); past.push([k, i, n]); put(i + 1, 0); draw(true); };
 $("prev").onclick = () => { if (Date.now() < hold) return; const { i, n } = run(); if (!i) return; past.push([k, i, n]); put(i - 1, 0); draw(true); };
 $("which").onclick = e => { const v = e.target.dataset?.v; if (!v || v === S.pv) return; S.pv = v; S.pt = Date.now(); past = []; save(); draw(true); };
-$("setM").onclick = $("setE").onclick = $("setP").onclick = e => go(e.currentTarget.dataset.k);
+for (const b of document.querySelectorAll("[data-k]")) b.onclick = () => go(b.dataset.k);
 const zoom = by => { zoomed = Math.max(.6, Math.min(2.5, Math.round((zoomed + by) * 10) / 10)); fit(); };
 $("bigger").onclick = () => zoom(.1); $("smaller").onclick = () => zoom(-.1);
 $("openList").onclick = () => { const { i } = run(); $("dlgT").textContent = TITLE[k];
@@ -232,15 +286,12 @@ $("openList").onclick = () => { const { i } = run(); $("dlgT").textContent = TIT
 $("list").onclick = e => { const b = e.target.closest("button"); if (!b) return; const { i, n } = run(); past.push([k, i, n]); put(+b.dataset.i, 0); $("dlg").close(); draw(true); };
 $("close").onclick = () => $("dlg").close(); $("dlg").onclick = e => { if (e.target === $("dlg")) $("dlg").close(); };
 $("reset").onclick = () => { $("dlg").close(); again(); };
-addEventListener("keydown", e => { if ($("dlg").open || e.target.closest?.("button")) return; if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!isDone()) step(1); } if (e.key === "ArrowLeft") $("skip").click(); if (e.key === "ArrowRight") $("prev").click(); });
+addEventListener("keydown", e => { if (menu || $("dlg").open || e.target.closest?.("button")) return; if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!isDone()) step(1); } if (e.key === "ArrowLeft") $("skip").click(); if (e.key === "ArrowRight") $("prev").click(); });
 
-// A new period begins: turn to it, but not under a hand that is still counting
-const turn = () => { if (k === "p" && old()) S.pick = null; const x = due(Date.now()); if (x.d + x.kind === now.d + now.kind && !(k === "p" && old()) || Date.now() - last < 180000) return; now = x; k = x.kind; S.pick = null; past = []; save(); draw(true); };
-setInterval(turn, 20000); document.addEventListener("visibilitychange", () => { if (document.hidden) { S.seen = Date.now(); save(); return; }
-  if (!away()) return turn();
-  const x = due(Date.now()), same = x.d + x.kind === now.d + now.kind && k === x.kind;
-  S.pick = null; if (same) return save();
-  now = x; k = x.kind; past = []; save(); draw(true); });
+// A new period begins, or a set was left alone for long: back to the menu, but not under a hand that is still counting
+const turn = () => { const x = due(Date.now()), next = x.d !== now.d || x.kind !== now.kind; if (menu) { now = x; draw(); return; }
+  if (Date.now() - last < 180000) return; if (next || Date.now() - last >= REST) home(); };
+setInterval(turn, 20000); document.addEventListener("visibilitychange", () => { if (document.hidden) { S.seen = Date.now(); save(); } else if (!menu && away(REST)) home(); else turn(); });
 let w = 0; new ResizeObserver(() => { cancelAnimationFrame(w); w = requestAnimationFrame(fit); }).observe($("tap"));
 draw(true); document.fonts?.ready.then(fit); document.fonts?.addEventListener?.("loadingdone", fit); setTimeout(() => root.classList.add("live"), 100);
 }
