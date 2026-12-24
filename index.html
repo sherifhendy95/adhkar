@@ -40,6 +40,7 @@ header{padding:12px max(16px,4vw) 0;display:grid;gap:10px;width:100%;max-width:9
 #menu{display:none;flex:1;min-height:0;overflow-y:auto;flex-direction:column;gap:clamp(10px,2vh,16px);width:100%;max-width:620px;margin:0 auto;padding:14px max(16px,4vw) max(18px,env(safe-area-inset-bottom))}
 :root[data-set=menu] #menu{display:flex}:root[data-set=menu] :is(header,main,footer){display:none}
 #menu h1{margin:0;text-align:center;font-size:clamp(24px,4.4vh,32px);line-height:1.4;font-weight:700}
+#date{margin:0;text-align:center;font-size:17px;font-weight:500;line-height:1.5;color:var(--soft)}
 [data-k]{flex:1 0 74px;max-height:138px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:0 14px;padding:8px 20px;border-radius:24px;text-align:start;outline:3px solid transparent;outline-offset:2px}
 [data-k]>svg{width:44px;height:44px;justify-self:center}[data-k] b{display:block;font-size:clamp(20px,3.200vh,25px);line-height:1.35}[data-k] small{font-size:15px;font-weight:500}
 [data-k] em{display:none;font-style:normal;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;background:#fff;color:#1b2632}
@@ -59,7 +60,7 @@ main.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),#0002);mask-
 #bar b{display:block;height:100%;background:var(--ink)}
 </style>
 <nav id="menu" aria-labelledby="menuT">
-<h1 id="menuT">الأذكار</h1>
+<div><h1 id="menuT">الأذكار</h1><p id="date"></p></div>
 <button id="setM" data-k="m"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4" fill="#a4601c"/><path d="M20.2 12.0L22.8 12.0M17.8 17.8L19.6 19.6M12.0 20.2L12.0 22.8M6.2 17.8L4.4 19.6M3.8 12.0L1.2 12.0M6.2 6.2L4.4 4.4M12.0 3.8L12.0 1.2M17.8 6.2L19.6 4.4" stroke="#a4601c" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>أذكار الصباح</b><small></small></span><em>وقتها الآن</em></button>
 <button id="setE" data-k="e"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.6A9 9 0 1 1 9.8 3.4a7.4 7.4 0 0 0 10.7 11.2Z" fill="#ffe08a"/></svg><span><b>أذكار المساء</b><small></small></span><em>وقتها الآن</em></button>
 <button id="setP" data-k="p"><svg aria-hidden="true" viewBox="0 0 28 24" fill="#ffe3b0"><path d="M13.300 0h1.400v5h-1.400Z"/><path d="M7.800 13.500C5.600 8.500 11 7 14 3.600 17 7 22.400 8.500 20.200 13.500Z"/><path fill-rule="evenodd" d="M6.800 14.700h14.400V23H6.800ZM11.600 23h4.800v-3.200a2.400 2.400 0 0 0-4.800 0Z"/><path d="M2.700 3.500 4.500 7.500V23H.9V7.500ZM25.300 3.500 27.100 7.500V23h-3.600V7.500Z"/></svg><span><b>أذكار الصلاة</b><small></small></span><em>وقتها الآن</em></button>
@@ -242,7 +243,10 @@ $("tap").addEventListener("scroll", () => { more(); if (menu || long() < 60) ret
 const long = () => $("tap").scrollHeight - $("tap").clientHeight;
 const resume = () => { const { i } = run(), x = S.read; if (long() > 60 && x && x[0] === key() && x[1] === i) $("tap").scrollTop = x[2] * long(); more(); };
 
-const drawMenu = () => { root.dataset.set = "menu";
+// The day and the Hijri date, by the Umm al-Qura calendar that the phone holds. It needs no internet
+const hijri = () => { try { const p = {}; for (const x of new Intl.DateTimeFormat("ar-u-ca-islamic-umalqura-nu-latn", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).formatToParts(new Date())) p[x.type] = x.value;
+  return +p.year > 1400 && +p.year < 1600 ? `${p.weekday}، ${p.day} ${p.month} ${p.year} هـ` : p.weekday; } catch { return ""; } };
+const drawMenu = () => { root.dataset.set = "menu"; $("date").textContent = hijri();
   for (const b of document.querySelectorAll("[data-k]")) { const x = b.dataset.k, on = x === now.kind; if (x === "p") renew(); const { i, n } = run(x), all = SETS[x].length;
     b.classList.toggle("due", on); b.querySelector("small").textContent = i >= all ? "تمت ✓" : i || n ? `وصلت ${i + 1} من ${all}` : all + " ذكرًا"; } };
 // The words, with each piece of the Quran in the script of the print
