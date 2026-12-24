@@ -164,17 +164,19 @@ const due = ms => { const t = new Date(ms), day = Date.UTC(t.getFullYear(), t.ge
 
 // What is kept in this browser: the place in each set, for its own day
 const KEY = "adhkar-v1";
-let S = { runs: {}, scale: 1, pick: null, pt: 0, pv: "A" };
-try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && typeof x === "object") S = { runs: x.runs || {}, scale: +x.scale || 1, pick: x.pick || null, order: x.order, pt: +x.pt || 0, pv: x.pv === "B" ? "B" : "A" }; } catch {}
+let S = { runs: {}, scale: 1, pick: null, pt: 0, pv: "A", seen: 0 };
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && typeof x === "object") S = { runs: x.runs || {}, scale: +x.scale || 1, pick: x.pick || null, order: x.order, pt: +x.pt || 0, seen: +x.seen || 0, pv: x.pv === "B" ? "B" : "A" }; } catch {}
 // The last 7 changed their order: a place saved among them goes back to the first of them (a finished set stays finished)
 if (S.order !== 2) { for (const [x, r] of Object.entries(S.runs)) if (r[0] >= 18 && r[0] < SETS[x.slice(-1)].length) S.runs[x] = [18, 0]; S.order = 2; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
 // The set after a prayer has no hour of its own: left alone for 40 minutes, it is a new prayer, and starts again
 const old = () => Date.now() - S.pt > 2400000, guess = () => { const t = new Date(), h = t.getHours() + t.getMinutes() / 60; return h >= 4 && h < 11 || h >= 17 && h < 19.25 ? "B" : "A"; };
-let now = due(Date.now()), k = S.pick && S.pick.at === now.d + now.kind && (S.pick.kind !== "p" || !old()) ? S.pick.kind : now.kind, past = [], hold = 0, last = 0;
+// A set that the person opened by hand lasts for a reload or 2 minutes away. A new start always opens the set of the hour
+const away = () => Date.now() - S.seen >= 120000, reloaded = performance.getEntriesByType("navigation")[0]?.type === "reload";
+let now = due(Date.now()), k = S.pick && reloaded && !away() && S.pick.at === now.d + now.kind && (S.pick.kind !== "p" || !old()) ? S.pick.kind : now.kind, past = [], hold = 0, last = 0;
 const key = () => k === "p" ? "p" + S.pv : now.d + k, run = () => { const r = S.runs[key()] || [0, 0]; return { i: Math.min(r[0], SETS[k].length), n: r[1] }; };
-const put = (i, n) => { S.runs = Object.fromEntries(Object.entries(S.runs).filter(([x]) => x !== key()).slice(-5)); S.runs[key()] = [i, n]; if (k === "p") S.pt = Date.now(); save(); };
+const put = (i, n) => { S.runs = Object.fromEntries(Object.entries(S.runs).filter(([x]) => x !== key()).slice(-5)); S.runs[key()] = [i, n]; S.seen = Date.now(); if (k === "p") S.pt = Date.now(); save(); };
 
 // Each dhikr opens whole on the screen, as large as fits. The zoom keys change the one that shows, the next opens whole again
 let zoomed = 1;
@@ -212,7 +214,7 @@ const step = by => {
 const again = () => { past = []; put(0, 0); draw(true); };
 const isDone = () => run().i >= SETS[k].length;
 const renew = () => { if (!old()) return; delete S.runs.pA; delete S.runs.pB; S.pv = guess(); S.pt = Date.now(); };
-const go = kind => { if (kind === "p") renew(); k = kind; past = []; S.pick = { at: now.d + now.kind, kind }; save(); draw(true); };
+const go = kind => { if (kind === "p") renew(); k = kind; past = []; S.pick = { at: now.d + now.kind, kind }; S.seen = Date.now(); save(); draw(true); };
 
 $("tap").onclick = () => { if (!isDone()) step(1); };
 $("count").onclick = () => { if (Date.now() < hold) return; isDone() ? again() : step(1); };
@@ -234,7 +236,11 @@ addEventListener("keydown", e => { if ($("dlg").open || e.target.closest?.("butt
 
 // A new period begins: turn to it, but not under a hand that is still counting
 const turn = () => { if (k === "p" && old()) S.pick = null; const x = due(Date.now()); if (x.d + x.kind === now.d + now.kind && !(k === "p" && old()) || Date.now() - last < 180000) return; now = x; k = x.kind; S.pick = null; past = []; save(); draw(true); };
-setInterval(turn, 20000); document.addEventListener("visibilitychange", () => { if (!document.hidden) turn(); });
+setInterval(turn, 20000); document.addEventListener("visibilitychange", () => { if (document.hidden) { S.seen = Date.now(); save(); return; }
+  if (!away()) return turn();
+  const x = due(Date.now()), same = x.d + x.kind === now.d + now.kind && k === x.kind;
+  S.pick = null; if (same) return save();
+  now = x; k = x.kind; past = []; save(); draw(true); });
 let w = 0; new ResizeObserver(() => { cancelAnimationFrame(w); w = requestAnimationFrame(fit); }).observe($("tap"));
 draw(true); document.fonts?.ready.then(fit); document.fonts?.addEventListener?.("loadingdone", fit); setTimeout(() => root.classList.add("live"), 100);
 }
