@@ -2,7 +2,7 @@
   "id": "./", "name": "الأذكار", "short_name": "الأذكار", "lang": "ar", "dir": "rtl",
   "description": "أذكار الصباح والمساء وأذكار الصلاة بعدّاد",
   "start_url": "./", "scope": "./", "display": "standalone",
-  "background_color": "#ffd08f", "theme_color": "#ffd08f",
+  "background_color": "#e6ebf1", "theme_color": "#e6ebf1",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
