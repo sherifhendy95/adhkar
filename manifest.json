@@ -1,6 +1,6 @@
 {
   "id": "./", "name": "الأذكار", "short_name": "الأذكار", "lang": "ar", "dir": "rtl",
-  "description": "أذكار الصباح والمساء وأذكار الصلاة بعدّاد",
+  "description": "أذكار الصباح والمساء والصلاة والنوم والسفر بعدّاد، والآيات بالرسم العثماني. مجاني ويعمل بدون إنترنت.",
   "start_url": "./", "scope": "./", "display": "standalone",
   "background_color": "#e6ebf1", "theme_color": "#e6ebf1",
   "icons": [
